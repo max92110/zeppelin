@@ -363,6 +363,8 @@ class ParagraphActionsIT extends AbstractZeppelinIT {
       ZeppelinITUtils.sleep(2000, false);
       cancelParagraph(1);
       waitForParagraph(1, "ABORT");
+      // The classic UI marks all paragraphs PENDING until it receives each status update.
+      waitForParagraph(2, "READY");
 
       assertEquals("ABORT", getParagraphStatus(1), "First paragraph status is wrong");
       assertEquals("READY", getParagraphStatus(2), "Second paragraph status is wrong");
