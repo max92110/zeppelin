@@ -24,7 +24,7 @@ export class NoteListService {
   notes: NodeList = {
     root: { children: [] },
     flatList: [],
-    flatFolderMap: {}
+    flatFolderMap: Object.create(null)
   };
 
   setNotes(notesList: NotesInfoItem[]) {
@@ -36,7 +36,7 @@ export class NoteListService {
 
     // construct the folder-based tree
     this.notes.root = { children: [] };
-    this.notes.flatFolderMap = {};
+    this.notes.flatFolderMap = Object.create(null);
     notesList.reduce((root, note) => {
       const notePath = note.path || note.id;
       const nodes = notePath.match(/([^\/][^\/]*)/g)!;

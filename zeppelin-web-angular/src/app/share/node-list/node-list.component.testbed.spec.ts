@@ -93,6 +93,16 @@ describe('NodeListComponent keyboard actions', () => {
     expect(zoo[0].children?.map(n => n.title)).toEqual(['Zebra', 'Apple', 'Blue']);
   });
 
+  it('sorts folders and notes inside a top-level folder named __proto__', async () => {
+    const { fixture } = await mount();
+    const paths = ['/__proto__/Blue', '/__proto__/Zoo/Book', '/__proto__/Apple'];
+    fixture.componentInstance.getNotes({ notes: paths.map((path, i) => ({ id: String(i), path })) });
+
+    const folder = fixture.componentInstance.nodes[0];
+    expect(folder.title).toBe('__proto__');
+    expect(folder.children?.map(n => n.title)).toEqual(['Zoo', 'Apple', 'Blue']);
+  });
+
   it('exposes named buttons for notes, folders and trash and routes activation to the selected item', async () => {
     const { fixture, renameFolder } = await mount();
     const actions = (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLButtonElement>('.operation button');
